@@ -1,5 +1,5 @@
-# Usage
-## 1. Typical Usage
+# Usage:
+## 1. Typical Usage:
 
 Once NET has been installed and initialised, you can start network enumeration using:
 
@@ -17,7 +17,7 @@ NET -h
 
 Note: You must be using a Linux system with `ip` and `searchsploit` installed, as well as accessible through system `PATH`.
 
-### Example Output
+### Example Output:
 
 The following demonstrates what typical NET output looks like:
 
@@ -219,11 +219,11 @@ Targets:
 ```
 
 
-## 2. Initial Setup
+## 2. Initial Setup:
 
 Before using NET for the first time, the NVD vulnerability database must be downloaded and the local database initialised.
 
-### Step 1: Install NET
+### Step 1: Install NET:
 
 Create virtual environment with `python3 -m venv venvNameHere`
 
@@ -234,7 +234,7 @@ Clone GitHub repository.
 Run `pip install .`
 
 
-### Step 2: Download NVD Data
+### Step 2: Download NVD Data:
 
 Run the following command to download the NVD vulnerability data:
 
@@ -243,7 +243,7 @@ NET_FIRST_TIME
 ```
 
 
-### Step 3: Initialise the Database
+### Step 3: Initialise the Database:
 
 Once the download has completed, initialise the local database:
 
@@ -254,7 +254,7 @@ NET_DB_INIT
 
 After initialisation is complete, NET is ready to use.
 
-## 3. Database Synchronisation
+## 3. Database Synchronisation:
 
 To synchronise the local vulnerability database with NVD, run:
 
@@ -265,11 +265,11 @@ NET_DB_SYNC
 
 This updates the local database with available NVD data.
 
-## 4. Scan History
+## 4. Scan History:
 
 NET maintains a history of previous scans, allowing users to review previously recorded scan results.
 
-### View Scan History
+### View Scan History:
 
 To display previously recorded scan indexes, run:
 
@@ -307,7 +307,7 @@ Index:  Date:                           Arguments:
 
 ```
 
-### View a Previous Scan
+### View a Previous Scan:
 
 To view a previously recorded scan, provide its scan index:
 
@@ -324,7 +324,7 @@ NET_VPS <scan_index>
 
 Replace <scan_index> with the index of the scan you wish to view.
 
-### Clear Scan History
+### Clear Scan History:
 
 To clear the locally recorded scan history, run:
 
