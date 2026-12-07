@@ -1,0 +1,120 @@
+THIRD-PARTY NOTICES
+NET – NET Enumeration Tool
+
+NET is an open-source network enumeration and vulnerability intelligence tool written in Python.
+
+NET utilizes and references third-party software, databases, and resources. These projects remain independently maintained and retain their respective copyrights, trademarks, and licensing conditions.
+
+1. python-nmap
+
+Project: python-nmap
+Author: Alexandre Norman
+Website: https://pypi.org/project/python-nmap/
+License: GNU General Public License v3.0 (GPL-3.0)
+
+python-nmap is a Python library used by NET to interface with the Nmap network scanning utility and process scan results.
+
+The library is independently maintained and is not owned by NET.
+
+The python-nmap library remains subject to the terms of its own GNU General Public License.
+
+2. Nmap Network Scanner
+
+Project: Nmap Network Scanner
+Developer: The Nmap Project
+Website: https://nmap.org/
+License: Nmap Public Source License (NPSL)
+
+Nmap provides network discovery, port scanning, service identification, and operating system detection functionality.
+
+NET uses Nmap through the python-nmap interface.
+
+Nmap is a separate software project and remains subject to its own licensing conditions.
+
+NET does not claim ownership of Nmap and does not include or redistribute the Nmap executable as part of its distribution.
+
+Users are responsible for obtaining and maintaining their own compatible Nmap installation.
+
+The Nmap Public Source License contains additional terms and conditions concerning redistribution and use within other products.
+
+Nmap licensing information: https://nmap.org/npsl/
+
+3. Exploit Database (Exploit-DB)
+
+Project: Exploit Database (Exploit-DB)
+Maintainer: Offensive Security
+Website: https://www.exploit-db.com/
+Repository: https://gitlab.com/exploit-database/exploitdb
+Repository License: GNU General Public License v2.0 or later (GPL-2.0-or-later)
+
+Exploit-DB provides publicly accessible exploit research and vulnerability references.
+
+NET may reference Exploit-DB entries to provide additional context when identifying potential vulnerabilities.
+
+The Exploit-DB repository and its associated SearchSploit project are distributed under the GNU General Public License v2.0 or later.
+
+Individual exploit submissions, proof-of-concept materials, and other contributed content may be subject to separate copyright and licensing conditions.
+
+Users should review the applicable licensing information for individual materials before copying, modifying, or redistributing them.
+
+NET does not claim ownership of Exploit-DB or its submitted materials.
+
+4. National Vulnerability Database (NVD)
+
+Organization: National Institute of Standards and Technology (NIST)
+Website: https://nvd.nist.gov/
+API Documentation: https://nvd.nist.gov/developers
+
+NVD provides vulnerability information, including CVE records, vulnerability descriptions, and security metrics.
+
+NET may use NVD information to enrich vulnerability identification and provide additional security context.
+
+NVD is maintained by the National Institute of Standards and Technology, an agency of the United States Department of Commerce.
+
+NIST-created data and works are generally not subject to copyright protection within the United States, subject to applicable exceptions and third-party rights.
+
+Appropriate acknowledgement of NIST as the source of NVD information is appreciated.
+
+Where NET uses NVD API data, the following acknowledgement applies:
+
+"This product uses data from the NVD API but is not endorsed or certified by the NVD."
+
+NET does not claim ownership of NVD records or third-party content referenced by the database.
+
+NIST copyright and licensing information: https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications
+
+5. Licensing and Attribution
+
+All third-party software, databases, trademarks, and resources remain the property of their respective copyright holders.
+
+Nothing in NET's licensing terms overrides or replaces the licensing requirements of third-party components or resources.
+
+NET is distributed under the GNU General Public License version 3.0 or, at the recipient's option, any later version.
+
+Third-party components retain their respective licenses and copyright notices.
+
+Users and distributors are responsible for complying with applicable third-party licensing conditions when using or redistributing those components and resources.
+
+Where third-party software is redistributed with NET, the applicable license texts and required copyright notices must be preserved and included as required by their respective licenses.
+
+6. Independence Disclaimer
+
+NET – NET Enumeration Tool is an independent open-source project.
+
+NET is not affiliated with, sponsored by, or officially endorsed by the Nmap Project, Offensive Security, or the National Institute of Standards and Technology (NIST).
+
+References to third-party projects and resources are provided for identification, attribution, and informational purposes.
+
+7. Acknowledgements
+
+NET acknowledges the developers, maintainers, and contributors of:
+
+python-nmap
+The Nmap Project
+Offensive Security and Exploit-DB contributors
+The National Institute of Standards and Technology
+The wider cybersecurity research community
+
+Their work contributes to the accessibility of network security and vulnerability research resources.
+
+NET appreciates the continued efforts of these organizations, developers, and contributors.

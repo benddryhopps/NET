@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "NET"
+version = "1.0.0"
+license = "GPL-2.0-only"
+license-files = ["LICENSE","THIRD-PARTY-NOTICES"]
+description = "NET Enumeration Tool (NET)"
+requires-python = ">=3.9"
+dependencies=[
+  "scapy",
+  "dnspython",
+  "python-nmap",
+  "tqdm",
+  "pyyaml"
+]
+
+
+[project.scripts]
+NET="net_project.NET:main"
+NET_FIRST_TIME="net_project.update_data:first_time"
+NET_DB_INIT="net_project.db_update_script:local_rebuild"
+NET_UPDATE_DATA="net_project.update_data:update_data_main"
+NET_DB_SYNC="net_project.db_update_script:sync_database"
+NET_CLEAR_HISTORY="net_project.database:clear_history"
+NET_CH="net_project.database:clear_history"
+NET_SHOW_HISTORY="net_project.database:show_history"
+NET_SH="net_project.database:show_history"
+NET_VIEW_PREVIOUS_SCAN="net_project.database:read_history"
+NET_VPS="net_project.database:read_history"
+
+
+[tool.setuptools.packages.find]
+where = ["."]
