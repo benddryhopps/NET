@@ -3,9 +3,9 @@
 
 Once NET has been installed and initialised, you can start network enumeration using:
 
-bash
+```bash
 NET 192.168.1.1
-
+```
 
 Replace `192.168.1.1` with the IP address or hostname you wish to enumerate.
 
@@ -269,7 +269,7 @@ This updates the local database with available NVD data.
 
 NET maintains a history of previous scans, allowing users to review previously recorded scan results.
 
-View Scan History
+### View Scan History
 
 To display previously recorded scan indexes, run:
 
@@ -285,7 +285,7 @@ NET_SH
 ```
 
 
-Example output:
+### Example output:
 
 ```text
 Index:  Date:                           Arguments:
@@ -307,7 +307,7 @@ Index:  Date:                           Arguments:
 
 ```
 
-View a Previous Scan
+### View a Previous Scan
 
 To view a previously recorded scan, provide its scan index:
 
@@ -324,7 +324,7 @@ NET_VPS <scan_index>
 
 Replace <scan_index> with the index of the scan you wish to view.
 
-Clear Scan History
+### Clear Scan History
 
 To clear the locally recorded scan history, run:
 
