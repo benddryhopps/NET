@@ -4,7 +4,7 @@
 
 NET is a network scanning tool that combines the CVEs taken from NIST's NVD along with CPEs taken from Nmap to find vulnerabilities in remote hosts.
 
-It cross references CVEs, and product and version names with Searchsploit to effectively streamline parts of the active reconnaisance process, reducing time to pwn.
+It cross references CVEs, and product and version names with Searchsploit to effectively streamline parts of the active reconnaissance process, reducing time to pwn.
 
 ## 2. Typical Usage:
 
