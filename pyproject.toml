@@ -5,32 +5,42 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "NET"
 version = "1.0.0"
+readme = "README.md"
+authors = [{ name = "Benjamin Novak", email = "bennumber8793@gmail.com" }]
 license = "GPL-2.0-only"
-license-files = ["LICENSE","THIRD-PARTY-NOTICES"]
-description = "NET Enumeration Tool (NET)"
+license-files = ["LICENSE", "THIRD-PARTY-NOTICES"]
+description = "NET Enumeration Tool (NET). Network scanner that finds potential CVEs and exploits for remote hosts."
 requires-python = ">=3.9"
-dependencies=[
+dependencies = [
   "scapy",
+  "project-paths",
   "dnspython",
   "python-nmap",
   "tqdm",
-  "pyyaml"
+  "pyyaml",
 ]
 
 
 [project.scripts]
-NET="net_project.NET:main"
-NET_FIRST_TIME="net_project.update_data:first_time"
-NET_DB_INIT="net_project.db_update_script:local_rebuild"
-NET_UPDATE_DATA="net_project.update_data:update_data_main"
-NET_DB_SYNC="net_project.db_update_script:sync_database"
-NET_CLEAR_HISTORY="net_project.database:clear_history"
-NET_CH="net_project.database:clear_history"
-NET_SHOW_HISTORY="net_project.database:show_history"
-NET_SH="net_project.database:show_history"
-NET_VIEW_PREVIOUS_SCAN="net_project.database:read_history"
-NET_VPS="net_project.database:read_history"
+NET = "src.NET:main"
+NET_FIRST_TIME = "src.update_data:first_time"
+NET_DB_INIT = "src.db_update_script:local_rebuild"
+NET_UPDATE_DATA = "src.update_data:update_data_main"
+NET_DB_SYNC = "src.db_update_script:sync_database"
+NET_CLEAR_HISTORY = "src.database:clear_history"
+NET_CH = "src.database:clear_history"
+NET_SHOW_HISTORY = "src.database:show_history"
+NET_SH = "src.database:show_history"
+NET_VIEW_PREVIOUS_SCAN = "src.database:read_history"
+NET_VPS = "src.database:read_history"
 
+[tool.setuptools]
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["src", "src/*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+src = ["*.csv", "*nmap*"]

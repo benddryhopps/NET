@@ -12,23 +12,25 @@
 # useful, but WITHOUT ANY WARRANTY.
 
 
+import os
+import logging
 from . import database
 from . import update_data
 from importlib.resources import files
-import logging
+
+PACKAGE = files("src")
+DB_FILEPATH = PACKAGE / "database.sqlite"
+ORGANISED_CVES = PACKAGE / "CVE.json"
+CONFIG = PACKAGE / "config.json"
+WHERE_AM_I = os.path.dirname(os.path.abspath(__file__))
 
 
 init_log = logging.getLogger(__name__)
 logging.basicConfig(
-    filename="/usr/local/src/net/net_project/init.log",
+    filename=f"{WHERE_AM_I}/init.log",
     encoding="UTF-8",
     level=logging.DEBUG,
 )
-
-PACKAGE = files("net_project")
-DB_FILEPATH = PACKAGE / "database.sqlite"
-ORGANISED_CVES = PACKAGE / "CVE.json"
-CONFIG = PACKAGE / "config.json"
 
 
 def sync_database():
@@ -49,5 +51,6 @@ def local_rebuild():
         update_cpematch=True,
         update_cves=True,
         slate_cleanliness=True,
+        history_cleanliness=True,
         quiet=False,
     )

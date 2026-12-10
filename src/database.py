@@ -28,16 +28,16 @@ from itertools import repeat
 from importlib.resources import files
 import logging
 
-PACKAGE = files("net_project")
+PACKAGE = files("src")
 DB_FILEPATH = PACKAGE / "database.sqlite"
 NVD = PACKAGE / "nvd"
 CVES = NVD / "cves"
 CPE = NVD / "nvdcpe-2.0-chunks"
 CPEMATCH = NVD / "nvdcpematch-2.0-chunks"
-PORTDATA = PACKAGE / "port_data"
-NMAP_MAC_PREFIXES = os.path.abspath(PORTDATA / "nmap-mac-prefixes")
-NMAP_SERVICES = os.path.abspath(PORTDATA / "nmap-services")
-MAC_OUI = PORTDATA / "macvendorcheckoui.json"
+# PORTDATA = PACKAGE / "port_data"
+NMAP_MAC_PREFIXES = str(PACKAGE / "nmap-mac-prefixes")
+NMAP_SERVICES = str(PACKAGE / "nmap-services")
+# MAC_OUI = PORTDATA / "macvendorcheckoui.json"
 OUI_PRESENT = False
 
 dblog = logging.getLogger(__name__)
@@ -1374,10 +1374,10 @@ def db_nvd_main(
         service_table.create_idx("PORT")
 
         # Load macvendorcheck-oui data from external file, if present.
-        if OUI_PRESENT:
-            oui_data = get_macvendorscheckoui_json(MAC_OUI)
-            oui_prefixes, oui_vendors = split_and_capitalise_fields(oui_data)
-            mac_table.populate([oui_prefixes, oui_vendors])
+        #        if OUI_PRESENT:
+        #            oui_data = get_macvendorscheckoui_json(MAC_OUI)
+        #            oui_prefixes, oui_vendors = split_and_capitalise_fields(oui_data)
+        #            mac_table.populate([oui_prefixes, oui_vendors])
 
         # Also add in some mac addresses from nmap.
         nmap_macs = load_two_column_txt(NMAP_MAC_PREFIXES)

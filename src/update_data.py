@@ -17,7 +17,7 @@ from importlib.resources import files
 # This program is distributed in the hope that it will be
 # useful, but WITHOUT ANY WARRANTY.
 
-PACKAGE = files("net_project")
+PACKAGE = files("src")
 NVD = PACKAGE / "nvd"
 CVES = NVD / "cves"
 LINK_PREFIX = "https://nvd.nist.gov/feeds/json/TYPE/2.0/"

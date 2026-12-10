@@ -1,5 +1,12 @@
-# Usage:
-## 1. Typical Usage:
+# NET Enumeration Tool:
+
+## 1. Description:
+
+NET is a network scanning tool that combines the CVEs taken from NIST's NVD along with CPEs taken from Nmap to find vulnerabilities in remote hosts.
+
+It cross references CVEs, and product and version names with Searchsploit to effectively streamline parts of the active reconnaisance process, reducing time to pwn.
+
+## 2. Typical Usage:
 
 Once NET has been installed and initialised, you can start network enumeration using:
 
@@ -219,7 +226,7 @@ Targets:
 ```
 
 
-## 2. Initial Setup:
+## 3. Initial Setup:
 
 Before using NET for the first time, the NVD vulnerability database must be downloaded and the local database initialised.
 
@@ -254,7 +261,7 @@ NET_DB_INIT
 
 After initialisation is complete, NET is ready to use.
 
-## 3. Database Synchronisation:
+## 4. Database Synchronisation:
 
 To synchronise the local vulnerability database with NVD, run:
 
@@ -265,7 +272,7 @@ NET_DB_SYNC
 
 This updates the local database with available NVD data.
 
-## 4. Scan History:
+## 5. Scan History:
 
 NET maintains a history of previous scans, allowing users to review previously recorded scan results.
 

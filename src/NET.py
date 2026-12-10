@@ -24,6 +24,7 @@ import nmap
 import yaml
 from . import database
 from . import wordforce
+
 from itertools import repeat
 from dns import resolver, reversename
 from ipaddress import *
@@ -166,7 +167,7 @@ parsing_object.add_argument(
 parsing_object.add_argument(
     "--no-exploits-by-cve",
     action="store_true",
-    help="Don't query Searchsploit for exploits on returned CVEs.",
+    help="Don't query searchsploit for exploits on returned CVEs.",
 )
 
 parsing_object.add_argument(
@@ -245,7 +246,7 @@ PORTRANGE = None
 SCAN_STRING = "Scanning top 1000 most common TCP ports."
 EXPLOIT_SOURCES = []
 START_TIME = time.time()
-PACKAGE = files("net_project")
+PACKAGE = files("src")
 DB_FILEPATH = PACKAGE / "database.sqlite"
 
 
@@ -1527,8 +1528,13 @@ def parse_port_range(port_argument) -> tuple:
 
     elif "more" in port_argument:
         try:
-            with open(PACKAGE / "port_data/more_ports.csv", "r") as f:
-                file = f.read()
+            port_path = PACKAGE.joinpath("more_ports.csv")
+            file = port_path.read_text()
+            file = file.split(",")
+            ports = [
+                int(port.strip()) for port in file if type(port) == str and port != ""
+            ]
+
         except FileNotFoundError as e:
             print(f"Error occured when trying to read more_ports.csv: {type(e)}: {e}")
             netlog.exception(
@@ -1539,7 +1545,6 @@ def parse_port_range(port_argument) -> tuple:
             )
             sys.exit()
 
-        ports = [int(port.strip()) for port in file.split(",") if port != ""]
         return ports, "Scanning approximately 8K most common TCP ports."
 
     else:
@@ -1781,10 +1786,11 @@ def input_checking() -> int:
 
     else:
         try:
-            with open(
-                PACKAGE / "port_data/default_port_range.csv",
-            ) as f:
-                file = f.readlines()[1]
+            port_path = PACKAGE.joinpath("default_port_range.csv")
+            with open(port_path, "r") as f:
+                file = ",".join(f.readlines()[1:])
+            file = file.split(",")
+            PORTRANGE = [int(port.strip()) for port in file if type(port) == str]
 
         except FileNotFoundError as e:
             print(
@@ -1798,10 +1804,6 @@ def input_checking() -> int:
                 str(e),
             )
             sys.exit()
-
-        PORTRANGE = [
-            int(port.strip()) for port in file.split(",") if port.strip() != ""
-        ]
 
     args.discovery_thoroughness = dt
 
