@@ -1,0 +1,6 @@
+scapy
+project-paths
+dnspython
+python-nmap
+tqdm
+pyyaml

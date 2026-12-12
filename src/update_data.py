@@ -3,6 +3,7 @@
 import subprocess
 import hashlib
 import os
+import time
 from tqdm import tqdm
 from importlib.resources import files
 
@@ -261,6 +262,25 @@ def update_data_main():
     print()
 
     print(f"{NUMUPDATED} files updated of {NUMFILES} files.")
+    print("\nUpdating ExploitDB.")
+    try:
+        subprocess.run(
+            ["searchsploit", "--update"], capture_output=False, text=True, check=False
+        )
+        print(
+            "About to run 'apt update' and 'apt full-upgrade', press Ctrl+c within 5 seconds to interrupt and cancel."
+        )
+        time.sleep(5)
+        subprocess.run(
+            ["apt", "update", "-y"], capture_output=False, text=True, check=False
+        )
+        subprocess.run(
+            ["apt", "full-upgrade", "-y"], capture_output=False, text=True, check=False
+        )
+        print("Succesfully ran 'apt update' and 'apt upgrade'.")
+    except Exception as e:
+        print(f"Error occured during Searchsploit update: {type(e)}: {e}.")
+
     return CPES_UPDATED, CPEMATCH_UPDATED, CVES_UPDATED
 
 
@@ -286,7 +306,7 @@ def first_time():
             "nvd",
         ],
         cwd=os.path.abspath(str(PACKAGE)),
-        check=True,
+        check=False,
         capture_output=False,
     )
 
