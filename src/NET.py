@@ -1261,7 +1261,7 @@ class Host:
                 ].items()
             ]
 
-        if len(my_information["Ports"]) == 0:
+        if "Ports" in my_information and len(my_information["Ports"]) == 0:
             my_information.pop("Ports")
 
         return my_information
